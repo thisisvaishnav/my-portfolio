@@ -14,6 +14,19 @@ const CATEGORY_ICONS: Record<string, string> = {
 };
 
 const SKILL_ICONS: Record<string, string> = {
+  Go: "logos:go",
+  SQL: "lucide:database",
+  Gin: "lucide:server",
+  FastAPI: "logos:fastapi-icon",
+  Bun: "logos:bun",
+  WebSockets: "lucide:radio",
+  Docker: "logos:docker-icon",
+  Kubernetes: "logos:kubernetes",
+  Linux: "logos:linux-tux",
+  "GitHub Actions": "logos:github-actions",
+  pytest: "logos:pytest",
+  Redis: "logos:redis",
+  FalkorDB: "lucide:database",
   TypeScript: "logos:typescript-icon",
   JavaScript: "logos:javascript",
   React: "logos:react",
@@ -39,11 +52,11 @@ const SKILL_ICONS: Record<string, string> = {
 };
 
 const skillCategories: Record<string, string[]> = {
-  Languages: ["TypeScript", "JavaScript", "Python", "C++"],
-  Frontend: ["React", "Next.js", "Tailwind CSS", "Shadcn UI", "Figma"],
-  Backend: ["Node.js", "Express.js", "REST APIs", "JWT"],
-  Databases: ["PostgreSQL", "MongoDB", "Prisma", "Supabase", "Firebase"],
-  "DevOps & Tools": ["Git", "GitHub", "Postman", "Vercel"],
+  Languages: ["Go", "TypeScript", "JavaScript", "Python", "SQL"],
+  Frontend: ["React", "Next.js", "Tailwind CSS"],
+  Backend: ["Gin", "FastAPI", "Bun", "REST APIs", "WebSockets"],
+  Databases: ["PostgreSQL", "Redis", "FalkorDB"],
+  "DevOps & Tools": ["Docker", "Kubernetes", "Linux", "Git", "GitHub Actions", "pytest"],
 };
 
 export function TechStack() {

@@ -13,7 +13,6 @@ import {
   Moon, 
   Sun, 
   ExternalLink,
-  BookOpen,
   Mail,
   Briefcase,
   GitMerge
@@ -108,7 +107,7 @@ export function CommandPalette({
       id: "nav-experience",
       category: "navigation",
       title: "Go to Experience",
-      subtitle: "Engineering experience & freelance work",
+      subtitle: "Open source engineering experience",
       icon: <Briefcase size={16} />,
       action: () => {
         navigate("/experience");
@@ -119,21 +118,10 @@ export function CommandPalette({
       id: "nav-opensource",
       category: "navigation",
       title: "Go to Open Source",
-      subtitle: "5+ merged pull requests & contributions",
+      subtitle: "Selected open source contribution",
       icon: <GitMerge size={16} />,
       action: () => {
         navigate("/#opensource");
-        handleClose();
-      },
-    },
-    {
-      id: "nav-writing",
-      category: "navigation",
-      title: "Go to Writing",
-      subtitle: "Technical articles & blog posts",
-      icon: <BookOpen size={16} />,
-      action: () => {
-        navigate("/writing");
         handleClose();
       },
     },
@@ -167,17 +155,6 @@ export function CommandPalette({
       icon: theme === "dark" ? <Sun size={16} /> : <Moon size={16} />,
       action: () => {
         toggleTheme();
-        handleClose();
-      },
-    },
-    {
-      id: "action-medium",
-      category: "actions",
-      title: "Open Medium Profile",
-      subtitle: "medium.com/@anuragdotdev",
-      icon: <BookOpen size={16} />,
-      action: () => {
-        window.open((site.socials as any).medium, "_blank");
         handleClose();
       },
     },
