@@ -36,7 +36,7 @@ export function Projects({ isSearchable = false }: { isSearchable?: boolean }) {
         aside={
           !isSearchable ? (
             <div className="flex gap-1 rounded-lg border border-[var(--line)] bg-[var(--chip)] p-0.5">
-              {["All", "Frontend", "Backend", "Fullstack"].map((tab) => (
+              {["All", "Backend", "Fullstack"].map((tab) => (
                 <button
                   key={tab}
                   type="button"
@@ -78,7 +78,7 @@ export function Projects({ isSearchable = false }: { isSearchable?: boolean }) {
             </div>
 
             <div className="flex gap-1 rounded-lg border border-[var(--line)] bg-[var(--chip)] p-0.5">
-              {["All", "Frontend", "Backend", "Fullstack"].map((tab) => (
+              {["All", "Backend", "Fullstack"].map((tab) => (
                 <button
                   key={tab}
                   type="button"

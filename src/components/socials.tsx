@@ -3,22 +3,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { site } from "@/config/site";
 import {
   GitHubIcon,
-  TwitterIcon,
   LinkedInIcon,
   MailIcon,
   FileIcon,
-  DiscordIcon,
-  MediumIcon
 } from "./icons";
 
 const items = [
   { key: "github", href: site.socials.github, label: "GitHub", Icon: GitHubIcon },
-  { key: "twitter", href: site.socials.twitter, label: "Twitter", Icon: TwitterIcon },
   { key: "linkedin", href: site.socials.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
-  { key: "medium", href: (site.socials as any).medium, label: "Medium", Icon: MediumIcon },
   { key: "email", href: site.socials.email, label: "Mail", Icon: MailIcon },
   { key: "resume", href: site.socials.resume, label: "Resume", Icon: FileIcon },
-  { key: "discord", href: (site.socials as any).discord, label: "Discord", Icon: DiscordIcon },
 ];
 
 const hoverCardsData: Record<string, {
@@ -28,49 +22,10 @@ const hoverCardsData: Record<string, {
   stats?: string[];
   bannerText: string;
 }> = {
-  github: {
-    handle: "@nodeanurag",
-    bio: "Full Stack Developer. Building products, learning technologies, shipping consistently. Obsessed with clean code.",
-    stats: ["5+ Projects", "500+ Contributions"],
-    bannerText: "learn • build • ship",
-  },
-  twitter: {
-    handle: "@anuragdotdev",
-    bio: "Building clean, modern web apps where design, functionality, and even the smallest details matter.",
-    stats: ["Tech Thoughts", "Dev Twitter"],
-    bannerText: "connect • share • grow",
-  },
-  linkedin: {
-    pronouns: "He/Him",
-    handle: "in/nodeanurag",
-    bio: "Frontend & Backend Developer. Experienced in React, Next.js, Node.js, and database systems.",
-    stats: ["Open to Work", "Delhi, India"],
-    bannerText: "network • build • impact",
-  },
-  medium: {
-    handle: "@anuragdotdev",
-    bio: "Writing technical articles about software development, system design, React, and backend architecture.",
-    stats: ["Tech Articles", "Blog Posts"],
-    bannerText: "write • share • read",
-  },
-  email: {
-    handle: "conveytoanurag@gmail.com",
-    bio: "Available for contract work, internship opportunities, and collaborative software engineering projects.",
-    stats: ["Fast Response", "Direct Email"],
-    bannerText: "collab • contact • direct",
-  },
-  resume: {
-    handle: "Curriculum Vitae",
-    bio: "View academic records, developer skills, and internship details.",
-    stats: ["PDF Resume", "1-Page CV"],
-    bannerText: "skills • experience • cv",
-  },
-  discord: {
-    handle: "anurag.dev",
-    bio: "Join my server or drop a DM to chat about web dev, coding challenges, or side projects.",
-    stats: ["Developer Chat", "Active DM"],
-    bannerText: "hangout • chat • code",
-  },
+  github: { handle: "@thisisvaishnav", bio: "Open source contributions and projects in Go, TypeScript, and Python.", bannerText: "build • test • contribute" },
+  linkedin: { handle: "Vaishnav Verma", bio: "Software engineering student and open source contributor.", bannerText: "connect • collaborate" },
+  email: { handle: site.email, bio: "Get in touch about software engineering and open source opportunities.", bannerText: "say hello" },
+  resume: { handle: "Resume", bio: "View projects, open source contributions, skills, and education.", bannerText: "experience • skills" },
 };
 
 export function Socials({ className = "" }: { className?: string }) {
@@ -113,7 +68,7 @@ export function Socials({ className = "" }: { className?: string }) {
                     {/* Banner header */}
                     <div className="relative h-20 w-full overflow-hidden flex items-center justify-center bg-neutral-950">
                       <img
-                        src={(site as any).socialBannerImage || "/banner.png"}
+                        src={site.socialBannerImage}
                         alt="Banner"
                         className="absolute inset-0 h-full w-full object-cover object-center"
                       />

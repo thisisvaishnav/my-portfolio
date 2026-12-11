@@ -139,35 +139,6 @@ export function Experience({ isDetailed }: { isDetailed?: boolean }) {
             </div>
             <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--muted)] max-w-2xl">{job.blurb}</p>
 
-            {/* Impact Metric Matrix */}
-            <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 rounded-lg border border-[var(--line)] bg-[var(--chip)]/60 overflow-hidden">
-              <div className="p-3 text-center border-r border-b sm:border-b-0 border-[var(--line)]">
-                <p className="font-bold text-[15px] text-[var(--fg)]">5+</p>
-                <p className="font-mono text-[9px] uppercase text-[var(--soft)] mt-0.5 tracking-wider">Projects Shipped</p>
-              </div>
-              <div className="p-3 text-center border-b sm:border-b-0 sm:border-r border-[var(--line)]">
-                <p className="font-bold text-[15px] text-[var(--fg)]">10+</p>
-                <p className="font-mono text-[9px] uppercase text-[var(--soft)] mt-0.5 tracking-wider">APIs Built</p>
-              </div>
-              <a
-                href="#opensource"
-                className="p-3 text-center border-r sm:border-r border-[var(--line)] flex flex-col justify-center transition-colors hover:bg-[var(--hover)] group/oss cursor-pointer"
-              >
-                <p className="font-bold text-[15px] text-[var(--fg)] group-hover/oss:text-[var(--soft)]">5+</p>
-                <p className="font-mono text-[9px] uppercase text-[var(--soft)] mt-0.5 tracking-wider leading-tight group-hover/oss:text-[var(--fg)]">
-                  Open Source Contributions
-                </p>
-              </a>
-              <a
-                href="#freelance"
-                className="p-3 text-center flex flex-col justify-center transition-colors hover:bg-[var(--hover)] group/freelance cursor-pointer"
-              >
-                <p className="font-bold text-[15px] text-[var(--fg)] group-hover/freelance:text-[var(--soft)]">3+</p>
-                <p className="font-mono text-[9px] uppercase text-[var(--soft)] mt-0.5 tracking-wider leading-tight group-hover/freelance:text-[var(--fg)]">
-                  Client / Freelance Projects
-                </p>
-              </a>
-            </div>
           </motion.div>
         ))}
 

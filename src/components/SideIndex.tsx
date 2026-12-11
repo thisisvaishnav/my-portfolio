@@ -8,8 +8,6 @@ const INDEX_ITEMS = [
   { id: "experience", label: "Experience" },
   { id: "opensource", label: "Open Source" },
   { id: "skills", label: "Skills" },
-  { id: "writing", label: "Writing" },
-  { id: "github", label: "GitHub" },
 ];
 
 export function SideIndex() {

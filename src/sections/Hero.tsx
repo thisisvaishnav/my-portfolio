@@ -2,20 +2,18 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Shell } from "@/components/Layout";
 import { site } from "@/config/site";
-import { MapPin, Search, RotateCw, Eye } from "lucide-react";
-import { useVisitor } from "@/context/VisitorContext";
+import { MapPin, Search, RotateCw } from "lucide-react";
 
 const HEADLINE_TITLES = [
-  "Full Stack Developer",
-  "Backend Engineer",
+  "Software Engineering Student",
+  "Developer Tools Builder",
   "Open Source Contributor",
-  "Clean Code Advocate",
+  "Infrastructure Enthusiast",
 ];
 
 export function Hero({ onOpenPalette }: { onOpenPalette?: () => void }) {
   const [headlineIndex, setHeadlineIndex] = useState(0);
   const [imgIndex, setImgIndex] = useState(0);
-  const { count, isLoading } = useVisitor();
 
   const handleNextImage = () => {
     const nextIndex = (imgIndex + 1) % site.profileImages.length;
@@ -37,7 +35,7 @@ export function Hero({ onOpenPalette }: { onOpenPalette?: () => void }) {
         <div className="relative h-36 overflow-hidden rounded-xl bg-neutral-950 sm:h-44 border border-[var(--line)]">
           <img
             src={site.bannerImage}
-            alt="Starry Night banner"
+            alt="Vaishnav Verma portfolio banner"
             loading="eager"
             decoding="async"
             className="w-full h-full object-cover object-center opacity-90 transition-opacity duration-300 hover:opacity-100"
@@ -58,9 +56,8 @@ export function Hero({ onOpenPalette }: { onOpenPalette?: () => void }) {
         >
           <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left gap-5">
             <div 
-              onClick={handleNextImage}
-              className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--chip)] shadow-md group cursor-pointer select-none animate-fade-up"
-              title="Click to change profile image"
+              onClick={site.profileImages.length > 1 ? handleNextImage : undefined}
+              className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--chip)] shadow-md group select-none animate-fade-up"
             >
               {/* Main Avatar Image */}
               <img
@@ -77,7 +74,7 @@ export function Hero({ onOpenPalette }: { onOpenPalette?: () => void }) {
               </div>
 
               {/* Switch image icon */}
-              <button
+              {site.profileImages.length > 1 && <button
                 onClick={(e) => {
                   e.stopPropagation();
                   handleNextImage();
@@ -86,7 +83,7 @@ export function Hero({ onOpenPalette }: { onOpenPalette?: () => void }) {
                 aria-label="Switch profile image"
               >
                 <RotateCw size={10} strokeWidth={2} />
-              </button>
+              </button>}
             </div>
             <div>
               <h1 className="font-serif text-3xl sm:text-[38px] leading-none tracking-tight text-[var(--fg)] text-glitch">
@@ -109,11 +106,6 @@ export function Hero({ onOpenPalette }: { onOpenPalette?: () => void }) {
               <p className="mt-1 flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 font-mono text-[11px] text-[var(--soft)]">
                 <span className="flex items-center gap-1">
                   <MapPin size={12} className="shrink-0" /> {site.location}
-                </span>
-                <span>·</span>
-                <span className="flex items-center gap-1">
-                  <Eye size={12} className="shrink-0" />
-                  <span>{isLoading ? "..." : count?.toLocaleString()} views</span>
                 </span>
               </p>
             </div>
