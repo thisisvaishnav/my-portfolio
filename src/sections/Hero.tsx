@@ -32,13 +32,23 @@ export function Hero({ onOpenPalette }: { onOpenPalette?: () => void }) {
     <>
       {/* Cover Banner */}
       <Shell className="px-2 pt-2 sm:px-3 sm:pt-3">
-        <div className="relative h-36 overflow-hidden rounded-xl bg-neutral-950 sm:h-44 border border-[var(--line)]">
+        <div className="relative overflow-hidden rounded-xl border border-[var(--line)] bg-neutral-950 sm:h-44">
+          {/* The wide cover embeds its typography, so cropping it on phones cuts off the name. */}
+          <div className="relative flex min-h-36 flex-col justify-center bg-[radial-gradient(ellipse_at_100%_0%,#385969,transparent_70%),linear-gradient(120deg,#0a1824,#173a4a)] px-5 py-5 sm:hidden">
+            <p className="relative z-10 text-[clamp(1.5rem,7vw,2.125rem)] font-bold leading-tight text-[#e2f5f2]">
+              {site.name}
+            </p>
+            <p className="relative z-10 mt-2 font-mono text-xs leading-relaxed tracking-wide text-[#a8d0d1]">
+              Open Source · Developer Tools
+              <span className="block">Infrastructure</span>
+            </p>
+          </div>
           <img
             src={site.bannerImage}
             alt="Vaishnav Verma portfolio banner"
             loading="eager"
             decoding="async"
-            className="w-full h-full object-cover object-center opacity-90 transition-opacity duration-300 hover:opacity-100"
+            className="hidden h-full w-full object-cover object-center opacity-90 transition-opacity duration-300 hover:opacity-100 sm:block"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/40 to-transparent" />
           <div className="absolute inset-0 opacity-20 [background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.05)_0,rgba(255,255,255,0.05)_1px,transparent_1px,transparent_5px)]" />
