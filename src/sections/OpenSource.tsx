@@ -40,16 +40,24 @@ export function OpenSource() {
               transition={{ duration: 0.35, delay: i * 0.06 }}
               className="group block px-6 py-5 sm:px-8 hover:bg-[var(--hover)] transition-colors duration-200 outline-none"
             >
-              {/* Header row: Repo name, PR Number, Merged pill, and Link Arrow */}
+              {/* Header row: Repo name, PR Number, Status pill, and Link Arrow */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11.5px]">
                   <span className="flex items-center gap-1.5 font-semibold text-[var(--fg)]">
-                    <GitMerge className="size-3.5 text-purple-400 shrink-0" />
+                    {pr.status === "Merged" ? (
+                      <GitMerge className="size-3.5 text-purple-400 shrink-0" />
+                    ) : (
+                      <GitPullRequest className="size-3.5 text-emerald-500 shrink-0" />
+                    )}
                     {pr.repo}
                   </span>
                   <span className="text-[var(--soft)]">#{pr.prNumber}</span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-purple-500/10 px-2 py-0.5 text-[10px] font-medium text-purple-400 border border-purple-500/20">
-                    <Check className="size-2.5" />
+                  <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium border ${
+                    pr.status === "Merged"
+                      ? "bg-purple-500/10 text-purple-400 border-purple-500/20"
+                      : "bg-emerald-500/10 text-[var(--fg)] border-emerald-500/30"
+                  }`}>
+                    {pr.status === "Merged" && <Check className="size-2.5" />}
                     {pr.status}
                   </span>
                 </div>

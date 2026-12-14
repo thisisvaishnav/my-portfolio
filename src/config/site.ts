@@ -42,7 +42,7 @@ export type OpenSourceContribution = {
   repo: string;
   prNumber: number;
   url: string;
-  status: "Merged";
+  status: "Open" | "Merged";
   description: string;
   technologies: string[];
 };
@@ -98,6 +98,15 @@ export const site = {
   skills: ["Go", "TypeScript", "JavaScript", "Python", "SQL", "React", "Next.js", "Tailwind CSS", "Gin", "FastAPI", "Bun", "REST APIs", "WebSockets", "Docker", "Kubernetes", "Linux", "Git", "GitHub Actions", "pytest", "PostgreSQL", "Redis", "FalkorDB"],
   writing: [] as Post[],
   openSourceContributions: [
+    {
+      title: "Preserve nested assets in pluginctl packages",
+      repo: "kubernetes-sigs/headlamp",
+      prNumber: 9549,
+      url: "https://github.com/kubernetes-sigs/headlamp/pull/9549",
+      status: "Open",
+      description: "Preserves nested build assets during plugin extraction and packaging, and removes temporary files when packaging fails.",
+      technologies: ["TypeScript", "Node.js", "Kubernetes"],
+    },
     { title: "Add metrics support to Google Cloud Storage exporter", repo: "open-telemetry/opentelemetry-collector-contrib", prNumber: 54248, url: "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/54248", status: "Merged", description: "OpenTelemetry Collector contribution.", technologies: ["Go", "OpenTelemetry"] },
     { title: "Add metrics support to Google Cloud Storage exporter", repo: "open-telemetry/opentelemetry-collector-contrib", prNumber: 53132, url: "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/53132", status: "Merged", description: "Added metrics export with JSON and Protobuf serialization, configurable encodings, gzip/zstd compression, and integration tests.", technologies: ["Go", "OpenTelemetry", "Google Cloud Storage"] },
     { title: "OpenTelemetry Collector contribution", repo: "open-telemetry/opentelemetry-collector-contrib", prNumber: 52861, url: "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/52861", status: "Merged", description: "OpenTelemetry Collector contribution.", technologies: ["Go", "OpenTelemetry"] },
